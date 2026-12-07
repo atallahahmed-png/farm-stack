@@ -1,0 +1,5 @@
+fastapi_/env/
+fastapi_/__pycache__/
+fastapi_/students.db
+first_test/vite-project/node_modules/
+first_test/vite-project/dist/

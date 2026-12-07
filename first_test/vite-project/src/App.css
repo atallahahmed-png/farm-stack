@@ -1,0 +1,596 @@
+.appBox {
+  width: 100%;
+  max-width: 680px;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-lg);
+  box-shadow: var(--shadow-md);
+  padding: clamp(1.25rem, 4vw, 2.25rem);
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+.appHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 1rem;
+  flex-wrap: wrap;
+}
+
+.appTitleGroup {
+  display: flex;
+  flex-direction: column;
+  gap: 0.25rem;
+}
+
+.appTitleGroup h1 {
+  font-size: clamp(1.5rem, 3vw, 1.95rem);
+  line-height: 1.2;
+}
+
+.appSubtitle {
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+
+.headerActions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.countBadge {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.35rem 0.75rem;
+  border-radius: 999px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  background: var(--primary-tint);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+}
+
+.iconBtn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: 44px;
+  padding: 0.5rem 0.9rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-h);
+  font-size: 0.9rem;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.1s ease;
+}
+
+.iconBtn:hover:not(:disabled) {
+  background: var(--primary-tint);
+  border-color: var(--primary);
+}
+
+.iconBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.iconBtn:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.spinIcon {
+  display: inline-block;
+}
+
+.isSpinning .spinIcon {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: spin 0.8s linear infinite;
+  }
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Add student form */
+.studentForm {
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  padding: 1rem 1.125rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.fieldLabel {
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text-h);
+}
+
+.requiredMark {
+  color: var(--danger);
+}
+
+.formRow {
+  display: flex;
+  gap: 0.65rem;
+  align-items: stretch;
+}
+
+@media (max-width: 520px) {
+  .formRow {
+    flex-direction: column;
+  }
+}
+
+.textInput {
+  flex: 1;
+  min-width: 0;
+  min-height: 48px;
+  padding: 0.65rem 0.9rem;
+  font-size: max(1rem, 1em);
+  color: var(--text-h);
+  background: var(--surface);
+  border: 1.5px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.textInput:focus {
+  border-color: var(--primary);
+}
+
+.textInput:user-invalid,
+.textInput[aria-invalid='true'] {
+  border-color: var(--danger);
+}
+
+.fieldHint {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.fieldError {
+  display: flex;
+  align-items: center;
+  gap: 0.35rem;
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--danger);
+}
+
+.addBtn {
+  min-height: 48px;
+  padding: 0.65rem 1.35rem;
+  border: none;
+  border-radius: var(--radius-sm);
+  background: var(--primary);
+  color: var(--primary-text);
+  font-weight: 600;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: background-color 0.15s ease, transform 0.1s ease, opacity 0.15s ease;
+}
+
+.addBtn:hover:not(:disabled) {
+  background: var(--primary-hover);
+}
+
+.addBtn:active:not(:disabled) {
+  transform: scale(0.98);
+}
+
+.addBtn:disabled {
+  opacity: 0.65;
+  cursor: wait;
+}
+
+/* Alerts & status feedback */
+.banner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  padding: 0.75rem 1rem;
+  border-radius: var(--radius-sm);
+  font-size: 0.92rem;
+  font-weight: 500;
+  border: 1px solid transparent;
+  opacity: 1;
+  translate: 0 0;
+  transition: opacity 0.2s ease, translate 0.2s ease;
+}
+
+@starting-style {
+  .banner {
+    opacity: 0;
+    translate: 0 -6px;
+  }
+}
+
+.bannerError {
+  background: var(--danger-tint);
+  border-color: var(--danger);
+  color: var(--text-h);
+}
+
+.bannerStatus {
+  background: var(--success-tint);
+  border-color: var(--success);
+  color: var(--text-h);
+}
+
+.bannerContent {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.bannerActionBtn {
+  min-height: 36px;
+  padding: 0.25rem 0.75rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface);
+  color: var(--text-h);
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+/* Search and sort toolbar */
+.toolbar {
+  display: flex;
+  gap: 0.75rem;
+  align-items: flex-end;
+  flex-wrap: wrap;
+}
+
+.searchGroup {
+  flex: 1 1 220px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.sortGroup {
+  flex: 0 1 170px;
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.toolbarLabel {
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.searchInputWrap {
+  position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.searchInput {
+  width: 100%;
+  min-height: 44px;
+  padding: 0.5rem 2.25rem 0.5rem 0.85rem;
+  font-size: max(1rem, 1em);
+  color: var(--text-h);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+}
+
+.clearSearchBtn {
+  position: absolute;
+  inset-inline-end: 0.35rem;
+  min-width: 32px;
+  min-height: 32px;
+  border: none;
+  border-radius: 6px;
+  background: transparent;
+  color: var(--text-muted);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.clearSearchBtn:hover {
+  background: var(--surface-subtle);
+  color: var(--text-h);
+}
+
+.sortSelect {
+  min-height: 44px;
+  padding: 0.5rem 0.75rem;
+  font-size: max(1rem, 1em);
+  color: var(--text-h);
+  background: var(--surface);
+  border: 1px solid var(--border-strong);
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+}
+
+/* Student list */
+.studentSection {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+}
+
+.sectionHeader {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.sectionHeader h2 {
+  font-size: 1.1rem;
+}
+
+.filterNote {
+  font-size: 0.85rem;
+  color: var(--text-muted);
+}
+
+.studentList {
+  list-style: none;
+  padding: 0;
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 0.65rem;
+}
+
+.studentCard {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.85rem;
+  padding: 0.8rem 1rem;
+  background: var(--surface-subtle);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  opacity: 1;
+  translate: 0 0;
+  transition:
+    opacity 0.22s ease-out,
+    translate 0.22s ease-out,
+    border-color 0.15s ease,
+    box-shadow 0.15s ease;
+}
+
+@starting-style {
+  .studentCard {
+    opacity: 0;
+    translate: 0 8px;
+  }
+}
+
+.studentCard[data-closing='true'] {
+  opacity: 0;
+  translate: 12px 0;
+  pointer-events: none;
+}
+
+.studentCard:hover {
+  border-color: var(--border-strong);
+  box-shadow: var(--shadow-sm);
+}
+
+.studentInfo {
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-width: 0;
+}
+
+.avatar {
+  width: 40px;
+  height: 40px;
+  flex-shrink: 0;
+  border-radius: 50%;
+  background: var(--primary-tint);
+  color: var(--text-h);
+  border: 1px solid var(--border);
+  display: grid;
+  place-items: center;
+  font-weight: 700;
+  font-size: 0.95rem;
+}
+
+.studentMeta {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+.studentName {
+  font-weight: 600;
+  color: var(--text-h);
+  overflow-wrap: anywhere;
+}
+
+.studentId {
+  font-family: var(--mono);
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.deleteBtn {
+  min-height: 44px;
+  padding: 0.45rem 0.95rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--danger);
+  background: transparent;
+  color: var(--danger);
+  font-size: 0.9rem;
+  font-weight: 600;
+  cursor: pointer;
+  flex-shrink: 0;
+  transition: background-color 0.15s ease, color 0.15s ease, transform 0.1s ease;
+}
+
+.deleteBtn:hover:not(:disabled) {
+  background: var(--danger);
+  color: #ffffff;
+}
+
+.deleteBtn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.deleteBtn:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+/* Empty state */
+.emptyState {
+  padding: 2rem 1rem;
+  text-align: center;
+  border: 1px dashed var(--border-strong);
+  border-radius: var(--radius-md);
+  color: var(--text-muted);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+/* Native confirmation modal */
+.confirmDialog {
+  width: min(420px, calc(100vw - 2rem));
+  padding: 1.5rem;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-md);
+  background: var(--surface);
+  color: var(--text);
+  box-shadow: var(--shadow-lg);
+  margin: auto;
+  opacity: 0;
+  scale: 0.96;
+  transition:
+    opacity 0.18s ease-out,
+    scale 0.18s ease-out,
+    display 0.18s,
+    overlay 0.18s;
+  transition-behavior: allow-discrete;
+}
+
+.confirmDialog[open] {
+  opacity: 1;
+  scale: 1;
+}
+
+@starting-style {
+  .confirmDialog[open] {
+    opacity: 0;
+    scale: 0.96;
+  }
+}
+
+.confirmDialog:modal {
+  overscroll-behavior: contain;
+}
+
+.confirmDialog::backdrop {
+  background: rgba(15, 23, 42, 0.55);
+  backdrop-filter: blur(2px);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+.confirmDialog h1 {
+  font-size: 1.2rem;
+  margin-bottom: 0.5rem;
+}
+
+.confirmBody {
+  color: var(--text);
+  font-size: 0.95rem;
+  margin-bottom: 1.25rem;
+}
+
+.dialogActions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 0.65rem;
+}
+
+.cancelBtn {
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-strong);
+  background: var(--surface-subtle);
+  color: var(--text-h);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cancelBtn:hover {
+  background: var(--surface);
+}
+
+.confirmDeleteBtn {
+  min-height: 44px;
+  padding: 0.5rem 1.05rem;
+  border-radius: var(--radius-sm);
+  border: none;
+  background: var(--danger);
+  color: #ffffff;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.confirmDeleteBtn:hover {
+  background: var(--danger-hover);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .banner,
+  .studentCard,
+  .confirmDialog {
+    translate: none;
+    scale: 1;
+    transition-duration: 0.08s;
+  }
+
+  @starting-style {
+    .banner,
+    .studentCard,
+    .confirmDialog[open] {
+      translate: none;
+      scale: 1;
+    }
+  }
+
+  .studentCard[data-closing='true'] {
+    translate: none;
+  }
+}
+
+@media (forced-colors: active) {
+  .addBtn,
+  .confirmDeleteBtn {
+    border: 1px solid ButtonText;
+  }
+
+  .confirmDialog {
+    border: 2px solid CanvasText;
+  }
+}

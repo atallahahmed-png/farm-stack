@@ -1,0 +1,6 @@
+{
+    "python.defaultInterpreterPath": "${workspaceFolder}/fastapi_/env/bin/python",
+    "python.analysis.extraPaths": [
+        "${workspaceFolder}/fastapi_"
+    ]
+}

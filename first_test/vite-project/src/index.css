@@ -1,0 +1,128 @@
+:root {
+  color-scheme: light dark;
+
+  --bg: #f5f7fb;
+  --bg-glow: rgba(79, 70, 229, 0.08);
+  --surface: #ffffff;
+  --surface-subtle: #f8fafc;
+  --border: #d0d7e2;
+  --border-strong: #64748b;
+
+  --text: #334155;
+  --text-h: #0f172a;
+  --text-muted: #526074;
+
+  --primary: #4338ca;
+  --primary-hover: #3730a3;
+  --primary-text: #ffffff;
+  --primary-tint: rgba(67, 56, 202, 0.12);
+
+  --danger: #b91c1c;
+  --danger-hover: #991b1b;
+  --danger-tint: rgba(185, 28, 28, 0.1);
+
+  --success: #15803d;
+  --success-tint: rgba(21, 128, 61, 0.12);
+
+  --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.06);
+  --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -4px rgba(15, 23, 42, 0.04);
+  --shadow-lg: 0 22px 48px -12px rgba(15, 23, 42, 0.25);
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+
+  --sans: system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+  --mono: ui-monospace, SFMono-Regular, Consolas, monospace;
+
+  font: 16px/1.5 var(--sans);
+  color: var(--text);
+  background-color: var(--bg);
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0b1120;
+    --bg-glow: rgba(129, 140, 248, 0.14);
+    --surface: #131c2e;
+    --surface-subtle: #1a253a;
+    --border: #334155;
+    --border-strong: #94a3b8;
+
+    --text: #cbd5e1;
+    --text-h: #f8fafc;
+    --text-muted: #94a3b8;
+
+    --primary: #6366f1;
+    --primary-hover: #4f46e5;
+    --primary-text: #ffffff;
+    --primary-tint: rgba(99, 102, 241, 0.22);
+
+    --danger: #ef4444;
+    --danger-hover: #dc2626;
+    --danger-tint: rgba(239, 68, 68, 0.18);
+
+    --success: #4ade80;
+    --success-tint: rgba(74, 222, 128, 0.16);
+
+    --shadow-sm: 0 1px 2px rgba(0, 0, 0, 0.35);
+    --shadow-md: 0 12px 30px -6px rgba(0, 0, 0, 0.45);
+    --shadow-lg: 0 24px 52px -12px rgba(0, 0, 0, 0.65);
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  min-height: 100svh;
+  background-image: radial-gradient(circle at 50% 0%, var(--bg-glow), transparent 60%);
+}
+
+#root {
+  min-height: 100svh;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding: clamp(1rem, 4vw, 2.75rem) 1rem;
+}
+
+h1,
+h2,
+h3,
+p {
+  margin: 0;
+}
+
+h1,
+h2,
+h3 {
+  color: var(--text-h);
+  letter-spacing: -0.02em;
+}
+
+button,
+input,
+select {
+  font: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--primary);
+  outline-offset: 2px;
+}
+
+@media (forced-colors: active) {
+  :root {
+    --border: CanvasText;
+    --border-strong: CanvasText;
+    --primary: Highlight;
+    --danger: CanvasText;
+  }
+}
